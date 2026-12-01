@@ -1,0 +1,31 @@
+MAIN
+gcc -o image_processor.exe image_processor.c -lgdi32 -lcomdlg32 -lm -fopenmp
+./image_processor.exe
+
+
+SEQUENTIAL
+cd Sequential
+gcc -o sequential_image_processing.exe sequential_image_processing.c -lm
+./sequential_image_processing
+
+
+OPENMP
+gcc -fopenmp -o openmp_main.exe main.c -O2
+./openmp_main.exe
+
+
+
+MPI
+gcc -o mpi_main.exe main.c -I"C:/Program Files (x86)/Microsoft SDKs/MPI/Include" -L"C:/Program Files (x86)/Microsoft SDKs/MPI/Lib/x64" -lmsmpi -fopenmp
+
+& "C:\Program Files\Microsoft MPI\Bin\mpiexec.exe" -n 4 ./mpi_main.exe
+
+CUDA
+& "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.2\bin\nvcc.exe" -ccbin "C:\msys64\mingw64\bin" -o main.exe main.cu -O2
+
+ nvcc main.cu -o main.exe
+./main.exe
+
+Programme Principale
+gcc -o image_processor.exe image_processor.c -lgdi32 -lcomdlg32 -lm -fopenmp
+.\image_processor.exe 
